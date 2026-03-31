@@ -1,0 +1,417 @@
+﻿<UserControl x:Class="QuanLiCoffeeShop.MVVM.View.Staff.StaffOrderMenu.StaffMenuOrderUserControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:local="clr-namespace:QuanLiCoffeeShop.MVVM.View.Staff.StaffOrderMenu"
+             xmlns:uc="clr-namespace:QuanLiCoffeeShop.MVVM.View.ProductCard"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             DataContext="{StaticResource MenuOrderViewModel}"
+             mc:Ignorable="d" 
+             Background="White"
+             d:DesignHeight="692" d:DesignWidth="930">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <i:InvokeCommandAction Command="{Binding FirstLoadCM}"/>
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="465"/>
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+            <TextBox 
+                HorizontalAlignment="Stretch"
+                Margin="10,0"
+                x:Name="searchBox"
+                Grid.Row="0"
+                Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                Style="{DynamicResource SearchTextBoxStyleStaff}">
+
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="TextChanged">
+                        <i:InvokeCommandAction 
+                            Command="{Binding FilterCommand}" 
+                            CommandParameter="{Binding Text, ElementName=searchBox}"/>
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+            </TextBox>
+
+            <ScrollViewer 
+                Grid.Row="1" 
+                Margin="10"
+                HorizontalScrollBarVisibility="Auto">
+                <ItemsControl
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Left"
+                        ItemsSource="{Binding GenreProductList}"
+                        Width="auto" Height="auto">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <RadioButton
+                                    HorizontalAlignment="Stretch"
+                                    Cursor="Hand"
+                                    FontSize="25"
+                                    Margin="15, 0"
+                                    Command="{Binding DataContext.FilterCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                    CommandParameter="{Binding GP_ID}"
+                                    Content="{Binding GP_NAME}"
+                                    IsChecked="False"
+                                    GroupName="ProductTypeGroup"
+                                    Style="{StaticResource MaterialDesignTabRadioButton}" BorderBrush="#FFC3A1"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <ScrollViewer 
+                Grid.Row="2" 
+                VerticalScrollBarVisibility="Auto">
+                <ItemsControl
+                    Padding="0"
+                    ScrollViewer.HorizontalScrollBarVisibility="Disabled"        
+                    ItemsSource="{Binding ProductList}"
+                    Width="auto" Height="auto">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <uc:ProductCardStaff
+                                    DataContext="{Binding}"
+                                    Width="211.68" Height="313.11"
+                                    Margin="5">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="MouseLeftButtonDown">
+                                        <i:InvokeCommandAction
+                                        Command="{Binding DataContext.SelectProductCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                            CommandParameter="{Binding}"/>
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </uc:ProductCardStaff>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+        </Grid>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="9*"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" Margin="0,0,10,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="2.8*"/>
+                </Grid.RowDefinitions>
+
+                <Border 
+                    Grid.Row="0" 
+                    CornerRadius="10,10,0,0"
+                    Background="#ffc3a1"
+                    BorderBrush="#603127" 
+                    BorderThickness="1">
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.4*"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <StackPanel Orientation="Horizontal" Margin="15,15,0,5" >
+                                <TextBlock Style="{DynamicResource Header5Style}" Text="Mã khách hàng: "></TextBlock>
+                                <TextBlock Style="{DynamicResource Header5Style}" Text="{Binding SelectedCustomer.ID, StringFormat='KH000'}"></TextBlock>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="15,5,0,5">
+                                <TextBlock Style="{DynamicResource Header5Style}" Text="Tên: "></TextBlock>
+                                <TextBlock Style="{DynamicResource Header5Style}" Text="{Binding SelectedCustomer.Name}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="15,5,0,5">
+                                <TextBlock Style="{DynamicResource Header5Style}" Text="Điểm tích lũy: "></TextBlock>
+                                <TextBlock Style="{DynamicResource Header5Style}" Text="{Binding SelectedCustomer.Point, StringFormat='000'}"></TextBlock>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <Button 
+                                Style="{DynamicResource ButtonStaffStyle}"
+                                Content="Tìm khách hàng"
+                                Command="{Binding OpenSearchCusWDCommand}"
+                                Background="Transparent"
+                                Margin="0,10,5,0"
+                                Width="155"
+                                HorizontalAlignment="Right"></Button>
+                            <Button 
+                                Style="{DynamicResource ButtonStaffStyle}"
+                                Command="{Binding btnSetDefaultCustomerCommand}"
+                                Content="Khách vãng lai"
+                                Margin="0,10,5,0"
+                                Width="155"
+                                Background="#d3756b"
+                                HorizontalAlignment="Right"></Button>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <Border Grid.Row="1" BorderBrush="#603127" BorderThickness="1">
+                    <Grid Background="#ffc3a1">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="15,15,0,-10">
+                                <TextBlock Style="{DynamicResource Header5Style}" Text="Tên món: "></TextBlock>
+                                <TextBlock Style="{DynamicResource Header5Style}" Text="{Binding SelectedBillPrd.PRO_NAME}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="15,15,0,10">
+                                <TextBlock Style="{DynamicResource Header5Style}" Text="Số lượng: "></TextBlock>
+                                <materialDesign:NumericUpDown 
+                                    Foreground="Black"
+                                    Background="Transparent"
+                                    Minimum="1"
+                                    Maximum="50"
+                                    FontSize="18"
+                                    Height="auto"
+                                    Value="{Binding QuantityOfSelectedProduct}"
+                                    Width="auto"/>
+                                <!--Value="{x:Null}"-->
+                            </StackPanel>
+
+                        </StackPanel>
+                        <Button 
+                            Style="{DynamicResource ButtonStaffStyle}"
+                            Command="{Binding AddPrdToBillCommand}"
+                            Content="Thêm vào hóa đơn"
+                            VerticalAlignment="Bottom"
+                            Margin="0,45,5,10"
+                            Width="155"
+                            Background="#d3756b"
+                            HorizontalAlignment="Right"></Button>
+                    </Grid>
+                </Border>
+                <Border 
+                    Grid.Row="2" 
+                    CornerRadius="0,0,10,10"
+                    BorderBrush="#603127" 
+                    BorderThickness="1">
+                    <Grid Grid.Row="2" >
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="1*"/>
+                            <RowDefinition Height="auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="auto"/>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Margin="15,5,0,0" VerticalAlignment="Top" Text="Thông tin hóa đơn" Style="{DynamicResource Header5Style}"></TextBlock>
+                                <Border 
+                                    Grid.Row="1"
+                                    Margin="10"
+                                    Height="auto"
+                                    VerticalAlignment="Top"
+                                    BorderBrush="Gray"
+                                    BorderThickness="1">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="auto"/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Top" Margin="5,5,5,0">
+                                            <TextBlock Style="{DynamicResource Header6Style}" Text="Ngày lập: "></TextBlock>
+                                            <TextBlock Style="{DynamicResource Header6Style}" Text="{Binding Today, StringFormat='dd/MM/yyyy'}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="5,5,10,5" HorizontalAlignment="Right">
+                                            <TextBlock Style="{DynamicResource Header6Style}" Text="Mã hóa đơn: "></TextBlock>
+                                            <TextBlock Style="{DynamicResource Header6Style}" Text="{Binding IdOfGenerateBill, StringFormat='00000'}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="10,0,10,8" VerticalAlignment="Top">
+                                    <Button 
+                                        Content="✕" 
+                                        FontSize="12"
+                                        Width="28" Height="28"
+                                        Margin="5,0,0,0"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        Foreground="#d3756b"
+                                        Cursor="Hand"
+                                        ToolTip="Bỏ chọn bàn (mang đi)"
+                                        Command="{Binding ClearTableCommand}"/>
+                                </StackPanel>
+                                <TextBlock Style="{DynamicResource Header6Style}" Text="Chọn bàn: " Margin="211,5,0,0" Grid.RowSpan="2" VerticalAlignment="Top"/>
+                                <ComboBox
+                                    FontSize="14"
+                                    ItemsSource="{Binding TableList}"
+                                    SelectedItem="{Binding SelectedTable, Mode=TwoWay}"
+                                    VerticalContentAlignment="Center"
+                                    materialDesign:HintAssist.Hint="Mang đi" Margin="302,3,40,0" Grid.RowSpan="2" VerticalAlignment="Top">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock>
+                                                <TextBlock.Text>
+                                                    <MultiBinding StringFormat="Bàn {0}">
+                                                        <Binding Path="TB_ID"/>
+                                                    </MultiBinding>
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </Grid>
+                        </Grid>
+
+                        <Grid Grid.Row="1">
+                            <ListView x:Name="CusList"  
+                               Margin="0"
+                               FontSize="18"
+                               ItemsSource="{Binding Bill_InforList}"
+                               SelectedItem="{Binding SelectedBillInfor}" >
+                                <ListView.ItemContainerStyle>
+                                    <Style BasedOn="{StaticResource MaterialDesignGridViewItem}" TargetType="ListViewItem">
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                    </Style>
+                                </ListView.ItemContainerStyle>
+                                <ListView.View>
+                                    <GridView>
+                                        <GridViewColumn Width="140" Header="Tên món" 
+                                            HeaderContainerStyle="{StaticResource GridViewHeaderStyle}" >
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                    Style="{StaticResource Header6Style}"
+                                                    Text="{Binding PRO_Name}" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+
+                                        <GridViewColumn Width="40" Header="SL"
+                                            HeaderContainerStyle="{StaticResource GridViewHeaderStyle}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                    Style="{StaticResource Header6Style}"
+                                                    Text="{Binding QUANTITY}" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+
+                                        <GridViewColumn Width="95" Header="Giá"
+                                            HeaderContainerStyle="{StaticResource GridViewHeaderStyle}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                    Style="{StaticResource Header6Style}"
+                                                    Text="{Binding PRICE_ITEM, StringFormat={}{0:C0}}" Language="vi-VN"/>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+
+                                        <GridViewColumn Width="110" Header="Thành tiền"
+                                            HeaderContainerStyle="{StaticResource GridViewHeaderStyle}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                    Style="{StaticResource Header6Style}"
+                                                    Text="{Binding Total_PRICE_ITEM, StringFormat={}{0:C0}}" Language="vi-VN" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn Width="50" Header=""
+                                            HeaderContainerStyle="{StaticResource GridViewHeaderStyle}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Button 
+                                                        Margin="-15,0,0,0" 
+                                                        Style="{StaticResource ButtonStyleDeleteBillInfor}"
+                                                        Command="{Binding DataContext.DeleteBillInfoCommand,RelativeSource={RelativeSource AncestorType=ListView}}"
+                                                        CommandParameter="{Binding}"></Button>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+
+                                    </GridView>
+                                </ListView.View>
+                            </ListView>
+                        </Grid>
+                        <ToggleButton 
+                            Grid.Row="2" 
+                            IsChecked="{Binding UsePointBtnChecked, Mode=TwoWay}"
+                            Style="{StaticResource ToggleButtonStaffStyle}"
+                            VerticalAlignment="Bottom"
+                            HorizontalAlignment="Left"
+                            Width="180"
+                            Margin="5"
+                            Background="#ffc3a1"></ToggleButton>
+                        <Button 
+                            Grid.Row="2" 
+                            Content="Reset" 
+                            VerticalAlignment="Bottom"
+                            HorizontalAlignment="Left"
+                            Command="{Binding ToggerBtnUsePointCommand}"
+                            Opacity="0"
+                            Width="180" Height="40" 
+                            Margin="5"/>
+                        <Separator Grid.Row="2" VerticalAlignment="Top" BorderThickness="1" BorderBrush="#603127" Margin="5,0"/>
+                        <StackPanel Grid.Row="2">
+                            <StackPanel Grid.Row="2" VerticalAlignment="Bottom" HorizontalAlignment="Right" Orientation="Horizontal" Margin="5">
+                                <TextBlock Text="Giảm giá: " Style="{DynamicResource Header6Style}"></TextBlock>
+                                <TextBlock Text="{Binding Discount_Bill,StringFormat={}{0:C0}}" Language="vi-VN" Style="{DynamicResource Header6Style}"></TextBlock>
+                            </StackPanel>
+                            <StackPanel Grid.Row="2" VerticalAlignment="Bottom" HorizontalAlignment="Right" Orientation="Horizontal" Margin="5">
+                                <TextBlock Text="Cộng tích lũy: " Style="{DynamicResource Header6Style}"></TextBlock>
+                                <TextBlock Text="{Binding AddPoint,StringFormat='0000'}" Style="{DynamicResource Header6Style}"></TextBlock>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" >
+                            <StackPanel VerticalAlignment="Top" HorizontalAlignment="Left" Orientation="Horizontal" Margin="5">
+                                <TextBlock Text="Tổng đơn giá: " Style="{DynamicResource Header6Style}"></TextBlock>
+                                <TextBlock Text="{Binding SUBTotal_Bill,StringFormat={}{0:C0}}" Language="vi-VN" Style="{DynamicResource Header6Style}"></TextBlock>
+                            </StackPanel>
+                            <StackPanel VerticalAlignment="Top" HorizontalAlignment="Left" Orientation="Horizontal" Margin="5">
+                                <TextBlock Text="Thanh toán: " Style="{DynamicResource Header6Style}"></TextBlock>
+                                <TextBlock Text="{Binding Total_Bill,StringFormat={}{0:C0}}" Language="vi-VN" Style="{DynamicResource Header6Style}"></TextBlock>
+                            </StackPanel>
+                            <Button Grid.Row="2" 
+                                    VerticalAlignment="Bottom"
+                                    HorizontalAlignment="Right"
+                                    Margin="5"
+                                    Command="{Binding DeleteCurrentBillCommand}"
+                                    Style="{DynamicResource ButtonStaffStyle}"
+                                    Width="200"
+                                    Background="#d3756b"
+                                    Content="Xóa hóa đơn hiện tại"></Button>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+            <Button 
+                Grid.Row="1"
+                Command="{Binding SaveCurrAndGenNewBillCommand}"
+                Style="{DynamicResource ButtonStaffStyle}"
+                HorizontalAlignment="Stretch"
+                Margin="15,10"
+                Background="#d3756b"
+                Content="Thanh toán"
+                ></Button>
+        </Grid>
+
+
+    </Grid>
+</UserControl>

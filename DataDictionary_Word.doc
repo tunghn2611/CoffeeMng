@@ -1,0 +1,268 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<meta name=ProgId content=Word.Document>
+<style>
+body { font-family: 'Times New Roman', serif; font-size: 13pt; margin: 2cm; }
+h1 { font-size: 16pt; color: #1a1a1a; text-align: center; }
+h2 { font-size: 14pt; color: #2c3e50; margin-top: 24pt; margin-bottom: 6pt; border-bottom: 1px solid #bdc3c7; padding-bottom: 4pt; }
+h3 { font-size: 13pt; color: #34495e; margin-top: 14pt; margin-bottom: 4pt; }
+table { border-collapse: collapse; width: 100%; margin-bottom: 16pt; font-size: 11pt; }
+th { background-color: #2c3e50; color: white; padding: 6pt 8pt; text-align: left; border: 1px solid #2c3e50; }
+td { padding: 4pt 8pt; border: 1px solid #bdc3c7; }
+tr:nth-child(even) { background-color: #f2f2f2; }
+.pk { color: #e74c3c; font-weight: bold; }
+.fk { color: #2980b9; font-weight: bold; }
+.tbl-title { font-size: 13pt; font-weight: bold; color: #2c3e50; margin-top: 18pt; }
+.note { font-size: 10pt; color: #7f8c8d; font-style: italic; }
+</style>
+</head>
+<body>
+
+<h1>2.3. Mô hình hóa Cơ sở dữ liệu</h1>
+<h2>2.3.1. Từ điển dữ liệu (Data Dictionary)</h2>
+<p>Hệ thống cơ sở dữ liệu Energy Coffee bao gồm <b>20 bảng</b> với hơn <b>100 cột dữ liệu</b>. Dưới đây là mô tả chi tiết từng bảng.</p>
+
+<!-- 1. EMPLOYEE -->
+<p class="tbl-title">Bảng 1: EMPLOYEE (Nhân viên)</p>
+<table>
+<tr><th>Tên cột</th><th>Kiểu dữ liệu</th><th>Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="pk">EMP_ID</td><td>int</td><td>PK, Identity</td><td>Mã nhân viên (tự tăng)</td></tr>
+<tr><td>EMP_NAME</td><td>nvarchar</td><td></td><td>Họ và tên</td></tr>
+<tr><td>EMP_PHONE</td><td>nvarchar</td><td></td><td>Số điện thoại</td></tr>
+<tr><td>EMP_CCCD</td><td>nvarchar</td><td></td><td>Số CCCD</td></tr>
+<tr><td>EMP_STARTDATE</td><td>datetime</td><td>Nullable</td><td>Ngày bắt đầu làm việc</td></tr>
+<tr><td>EMP_BIRTHDAY</td><td>datetime</td><td>Nullable</td><td>Ngày sinh</td></tr>
+<tr><td>EMP_USERNAME</td><td>nvarchar</td><td></td><td>Tên đăng nhập</td></tr>
+<tr><td>EMP_PASSWORD</td><td>nvarchar</td><td></td><td>Mật khẩu (mã hóa)</td></tr>
+<tr><td>EMP_EMAIL</td><td>nvarchar</td><td></td><td>Địa chỉ email</td></tr>
+<tr><td>EMP_GENDER</td><td>nvarchar</td><td></td><td>Giới tính</td></tr>
+<tr><td>EMP_STATUS</td><td>nvarchar</td><td></td><td>Trạng thái (Đang làm/Nghỉ)</td></tr>
+<tr><td>EMP_SALARY</td><td>decimal</td><td>Nullable</td><td>Mức lương</td></tr>
+<tr><td>EMP_ROLE</td><td>nvarchar</td><td></td><td>Vai trò (Admin/Staff)</td></tr>
+<tr><td>IS_DELETED</td><td>bit</td><td>Nullable</td><td>Đánh dấu xóa mềm</td></tr>
+</table>
+
+<!-- 2. CUSTOMER -->
+<p class="tbl-title">Bảng 2: CUSTOMER (Khách hàng)</p>
+<table>
+<tr><th>Tên cột</th><th>Kiểu dữ liệu</th><th>Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="pk">CUS_ID</td><td>int</td><td>PK, Identity</td><td>Mã khách hàng</td></tr>
+<tr><td>CUS_NAME</td><td>nvarchar</td><td></td><td>Họ và tên</td></tr>
+<tr><td>CUS_GENDER</td><td>nvarchar</td><td></td><td>Giới tính</td></tr>
+<tr><td>CUS_PHONE</td><td>nvarchar</td><td></td><td>Số điện thoại</td></tr>
+<tr><td>CUS_EMAIL</td><td>nvarchar</td><td></td><td>Email</td></tr>
+<tr><td>CUS_POINT</td><td>decimal</td><td>Nullable</td><td>Điểm tích lũy</td></tr>
+<tr><td>IS_DELETED</td><td>bit</td><td>Nullable</td><td>Đánh dấu xóa mềm</td></tr>
+</table>
+
+<!-- 3. GENRE_PRODUCT -->
+<p class="tbl-title">Bảng 3: GENRE_PRODUCT (Thể loại sản phẩm)</p>
+<table>
+<tr><th>Tên cột</th><th>Kiểu dữ liệu</th><th>Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="pk">GP_ID</td><td>int</td><td>PK, Identity</td><td>Mã thể loại</td></tr>
+<tr><td>GP_NAME</td><td>nvarchar</td><td></td><td>Tên thể loại (Cà phê, Trà sữa...)</td></tr>
+<tr><td>IS_DELETED</td><td>bit</td><td>Nullable</td><td>Đánh dấu xóa mềm</td></tr>
+</table>
+
+<!-- 4. PRODUCT -->
+<p class="tbl-title">Bảng 4: PRODUCT (Sản phẩm / Đồ uống)</p>
+<table>
+<tr><th>Tên cột</th><th>Kiểu dữ liệu</th><th>Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="pk">PRO_ID</td><td>int</td><td>PK, Identity</td><td>Mã sản phẩm</td></tr>
+<tr><td>PRO_NAME</td><td>nvarchar</td><td></td><td>Tên sản phẩm</td></tr>
+<tr><td class="fk">GP_ID</td><td>int</td><td>FK → GENRE_PRODUCT</td><td>Mã thể loại</td></tr>
+<tr><td>PRO_IMG</td><td>nvarchar</td><td></td><td>Đường dẫn hình ảnh</td></tr>
+<tr><td>PRO_DESCRIPTION</td><td>nvarchar</td><td></td><td>Mô tả sản phẩm</td></tr>
+<tr><td>PRO_PRICE</td><td>decimal</td><td>Nullable</td><td>Giá bán (VNĐ)</td></tr>
+<tr><td>IS_DELETED</td><td>bit</td><td>Nullable</td><td>Đánh dấu xóa mềm</td></tr>
+</table>
+
+<!-- 5. PRODUCT_INGREDIENT -->
+<p class="tbl-title">Bảng 5: PRODUCT_INGREDIENT (Công thức sản phẩm - Nguyên liệu)</p>
+<table>
+<tr><th>Tên cột</th><th>Kiểu dữ liệu</th><th>Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="pk fk">PRO_ID</td><td>int</td><td>PK, FK → PRODUCT</td><td>Mã sản phẩm</td></tr>
+<tr><td class="pk fk">ING_ID</td><td>int</td><td>PK, FK → INGREDIENT</td><td>Mã nguyên liệu</td></tr>
+<tr><td>QUANTITY</td><td>float</td><td></td><td>Định lượng nguyên liệu cần dùng</td></tr>
+</table>
+
+<!-- 6. GENRE_TABLE -->
+<p class="tbl-title">Bảng 6: GENRE_TABLE (Loại bàn)</p>
+<table>
+<tr><th>Tên cột</th><th>Kiểu dữ liệu</th><th>Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="pk">GT_ID</td><td>int</td><td>PK, Identity</td><td>Mã loại bàn</td></tr>
+<tr><td>GT_NAME</td><td>nvarchar</td><td></td><td>Tên loại (Bàn 2 chỗ, 4 chỗ...)</td></tr>
+</table>
+
+<!-- 7. C_TABLE -->
+<p class="tbl-title">Bảng 7: C_TABLE (Bàn)</p>
+<table>
+<tr><th>Tên cột</th><th>Kiểu dữ liệu</th><th>Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="pk">TB_ID</td><td>int</td><td>PK, Identity</td><td>Mã bàn</td></tr>
+<tr><td class="fk">GT_ID</td><td>int</td><td>FK → GENRE_TABLE</td><td>Mã loại bàn</td></tr>
+<tr><td>TB_STATUS</td><td>nvarchar</td><td></td><td>Trạng thái (Trống/Bận/Sửa chữa)</td></tr>
+<tr><td>IS_DELETED</td><td>bit</td><td>Nullable</td><td>Đánh dấu xóa mềm</td></tr>
+</table>
+
+<!-- 8. RESERVATION -->
+<p class="tbl-title">Bảng 8: RESERVATION (Đặt bàn)</p>
+<table>
+<tr><th>Tên cột</th><th>Kiểu dữ liệu</th><th>Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="pk">RES_ID</td><td>int</td><td>PK, Identity</td><td>Mã đặt bàn</td></tr>
+<tr><td class="fk">CUS_ID</td><td>int</td><td>FK → CUSTOMER</td><td>Mã khách hàng</td></tr>
+<tr><td class="fk">TABLE_ID</td><td>int</td><td>FK → C_TABLE</td><td>Mã bàn</td></tr>
+<tr><td>RES_DATE</td><td>datetime</td><td>NOT NULL</td><td>Ngày đặt</td></tr>
+<tr><td>RES_TIME</td><td>datetime</td><td>NOT NULL</td><td>Giờ đặt</td></tr>
+<tr><td>NUM_OF_PEOPLE</td><td>int</td><td>NOT NULL</td><td>Số lượng người</td></tr>
+<tr><td>RES_STATUS</td><td>nvarchar</td><td></td><td>Trạng thái đặt bàn</td></tr>
+<tr><td>SPECIAL_REQUEST</td><td>nvarchar</td><td></td><td>Yêu cầu đặc biệt</td></tr>
+<tr><td>CREATE_AT</td><td>datetime</td><td>Nullable</td><td>Ngày tạo bản ghi</td></tr>
+<tr><td>IS_DELETED</td><td>bit</td><td>Nullable</td><td>Đánh dấu xóa mềm</td></tr>
+</table>
+
+<!-- 9. BILL -->
+<p class="tbl-title">Bảng 9: BILL (Hóa đơn)</p>
+<table>
+<tr><th>Tên cột</th><th>Kiểu dữ liệu</th><th>Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="pk">BILL_ID</td><td>int</td><td>PK, Identity</td><td>Mã hóa đơn</td></tr>
+<tr><td class="fk">CUS_ID</td><td>int</td><td>FK → CUSTOMER</td><td>Mã khách hàng</td></tr>
+<tr><td class="fk">EMP_ID</td><td>int</td><td>FK → EMPLOYEE</td><td>Nhân viên tạo đơn</td></tr>
+<tr><td>SUBTOTAL</td><td>decimal</td><td>Nullable</td><td>Tạm tính (chưa giảm giá)</td></tr>
+<tr><td>DISCOUNT</td><td>decimal</td><td>Nullable</td><td>Giảm giá</td></tr>
+<tr><td>TOTAL_COST</td><td>decimal</td><td>Nullable</td><td>Tổng tiền thanh toán</td></tr>
+<tr><td>CREATE_AT</td><td>datetime</td><td>Nullable</td><td>Ngày tạo hóa đơn</td></tr>
+<tr><td>IS_DELETED</td><td>bit</td><td>Nullable</td><td>Đánh dấu xóa mềm</td></tr>
+</table>
+
+<!-- 10. BILL_INFO -->
+<p class="tbl-title">Bảng 10: BILL_INFO (Chi tiết hóa đơn)</p>
+<table>
+<tr><th>Tên cột</th><th>Kiểu dữ liệu</th><th>Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="pk fk">BILL_ID</td><td>int</td><td>PK, FK → BILL</td><td>Mã hóa đơn</td></tr>
+<tr><td class="pk fk">PRO_ID</td><td>int</td><td>PK, FK → PRODUCT</td><td>Mã sản phẩm</td></tr>
+<tr><td>QUANTITY</td><td>int</td><td>Nullable</td><td>Số lượng mua</td></tr>
+<tr><td>PRICE_ITEM</td><td>decimal</td><td>Nullable</td><td>Đơn giá tại thời điểm mua</td></tr>
+<tr><td>IS_DELETED</td><td>bit</td><td>Nullable</td><td>Đánh dấu xóa mềm</td></tr>
+</table>
+
+<!-- 11. INGREDIENT -->
+<p class="tbl-title">Bảng 11: INGREDIENT (Nguyên liệu)</p>
+<table>
+<tr><th>Tên cột</th><th>Kiểu dữ liệu</th><th>Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="pk">ING_ID</td><td>int</td><td>PK, Identity</td><td>Mã nguyên liệu</td></tr>
+<tr><td>ING_NAME</td><td>nvarchar</td><td></td><td>Tên nguyên liệu</td></tr>
+<tr><td>ING_UNIT</td><td>nvarchar</td><td></td><td>Đơn vị tính (kg, lít, gói...)</td></tr>
+<tr><td>IS_DELETED</td><td>bit</td><td>Nullable</td><td>Đánh dấu xóa mềm</td></tr>
+</table>
+
+<!-- 12. SUPPLIER -->
+<p class="tbl-title">Bảng 12: SUPPLIER (Nhà cung cấp)</p>
+<table>
+<tr><th>Tên cột</th><th>Kiểu dữ liệu</th><th>Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="pk">SUP_ID</td><td>int</td><td>PK, Identity</td><td>Mã nhà cung cấp</td></tr>
+<tr><td>SUP_NAME</td><td>nvarchar</td><td></td><td>Tên nhà cung cấp</td></tr>
+<tr><td>SUP_PHONE</td><td>nvarchar</td><td></td><td>Số điện thoại</td></tr>
+<tr><td>SUP_ADDR</td><td>nvarchar</td><td></td><td>Địa chỉ</td></tr>
+<tr><td>IS_DELETED</td><td>bit</td><td>Nullable</td><td>Đánh dấu xóa mềm</td></tr>
+</table>
+
+<!-- 13. IMPORT -->
+<p class="tbl-title">Bảng 13: IMPORT (Phiếu nhập kho)</p>
+<table>
+<tr><th>Tên cột</th><th>Kiểu dữ liệu</th><th>Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="pk">IMP_ID</td><td>int</td><td>PK, Identity</td><td>Mã phiếu nhập</td></tr>
+<tr><td class="fk">SUP_ID</td><td>int</td><td>FK → SUPPLIER</td><td>Mã nhà cung cấp</td></tr>
+<tr><td class="fk">EMP_ID</td><td>int</td><td>FK → EMPLOYEE</td><td>Nhân viên thực hiện</td></tr>
+<tr><td>IMP_DATE</td><td>datetime</td><td>Nullable</td><td>Ngày nhập kho</td></tr>
+<tr><td>TOTAL_COST</td><td>decimal</td><td>Nullable</td><td>Tổng chi phí nhập</td></tr>
+<tr><td>IS_DELETED</td><td>bit</td><td>Nullable</td><td>Đánh dấu xóa mềm</td></tr>
+</table>
+
+<!-- 14. IMPORT_INFO -->
+<p class="tbl-title">Bảng 14: IMPORT_INFO (Chi tiết phiếu nhập)</p>
+<table>
+<tr><th>Tên cột</th><th>Kiểu dữ liệu</th><th>Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="pk fk">IMP_ID</td><td>int</td><td>PK, FK → IMPORT</td><td>Mã phiếu nhập</td></tr>
+<tr><td class="pk fk">ING_ID</td><td>int</td><td>PK, FK → INGREDIENT</td><td>Mã nguyên liệu</td></tr>
+<tr><td>QUANTITY</td><td>int</td><td>Nullable</td><td>Số lượng nhập</td></tr>
+<tr><td>PRICE_ITEM</td><td>decimal</td><td>Nullable</td><td>Đơn giá nhập</td></tr>
+<tr><td>IS_DELETED</td><td>bit</td><td>Nullable</td><td>Đánh dấu xóa mềm</td></tr>
+</table>
+
+<!-- 15. EXPORT -->
+<p class="tbl-title">Bảng 15: EXPORT (Phiếu xuất kho)</p>
+<table>
+<tr><th>Tên cột</th><th>Kiểu dữ liệu</th><th>Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="pk">EXP_ID</td><td>int</td><td>PK, Identity</td><td>Mã phiếu xuất</td></tr>
+<tr><td class="fk">EMP_ID</td><td>int</td><td>FK → EMPLOYEE</td><td>Nhân viên thực hiện</td></tr>
+<tr><td>EXP_DATE</td><td>datetime</td><td>Nullable</td><td>Ngày xuất kho</td></tr>
+<tr><td>TOTAL_COST</td><td>decimal</td><td>Nullable</td><td>Tổng chi phí xuất</td></tr>
+<tr><td>IS_DELETED</td><td>bit</td><td>Nullable</td><td>Đánh dấu xóa mềm</td></tr>
+</table>
+
+<!-- 16. EXPORT_INFO -->
+<p class="tbl-title">Bảng 16: EXPORT_INFO (Chi tiết phiếu xuất)</p>
+<table>
+<tr><th>Tên cột</th><th>Kiểu dữ liệu</th><th>Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="pk fk">EXP_ID</td><td>int</td><td>PK, FK → EXPORT</td><td>Mã phiếu xuất</td></tr>
+<tr><td class="pk fk">ING_ID</td><td>int</td><td>PK, FK → INGREDIENT</td><td>Mã nguyên liệu</td></tr>
+<tr><td>QUANTITY</td><td>int</td><td>Nullable</td><td>Số lượng xuất</td></tr>
+<tr><td>PRICE_ITEM</td><td>decimal</td><td>Nullable</td><td>Đơn giá xuất</td></tr>
+<tr><td>IS_DELETED</td><td>bit</td><td>Nullable</td><td>Đánh dấu xóa mềm</td></tr>
+</table>
+
+<!-- 17. WORK_SHIFT -->
+<p class="tbl-title">Bảng 17: WORK_SHIFT (Ca làm việc)</p>
+<table>
+<tr><th>Tên cột</th><th>Kiểu dữ liệu</th><th>Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="pk">SHIFT_ID</td><td>int</td><td>PK, Identity</td><td>Mã ca làm việc</td></tr>
+<tr><td>SHIFT_NAME</td><td>nvarchar</td><td></td><td>Tên ca (Sáng/Chiều/Tối)</td></tr>
+<tr><td>START_TIME</td><td>datetime</td><td>Nullable</td><td>Giờ bắt đầu</td></tr>
+<tr><td>END_TIME</td><td>datetime</td><td>Nullable</td><td>Giờ kết thúc</td></tr>
+<tr><td>WAGE</td><td>decimal</td><td>Nullable</td><td>Lương theo ca</td></tr>
+<tr><td>IS_DELETED</td><td>bit</td><td>Nullable</td><td>Đánh dấu xóa mềm</td></tr>
+</table>
+
+<!-- 18. EMPLOYEE_SHIFT -->
+<p class="tbl-title">Bảng 18: EMPLOYEE_SHIFT (Phân ca nhân viên)</p>
+<table>
+<tr><th>Tên cột</th><th>Kiểu dữ liệu</th><th>Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="pk fk">EMP_ID</td><td>int</td><td>PK, FK → EMPLOYEE</td><td>Mã nhân viên</td></tr>
+<tr><td class="pk fk">SHIFT_ID</td><td>int</td><td>PK, FK → WORK_SHIFT</td><td>Mã ca làm việc</td></tr>
+<tr><td class="pk">WORK_DAY</td><td>int</td><td>PK</td><td>Ngày trong tuần (1=T2, 7=CN)</td></tr>
+<tr><td>IS_DELETED</td><td>bit</td><td>Nullable</td><td>Đánh dấu xóa mềm</td></tr>
+</table>
+
+<!-- 19. REQUEST -->
+<p class="tbl-title">Bảng 19: REQUEST (Yêu cầu xin nghỉ / đổi ca)</p>
+<table>
+<tr><th>Tên cột</th><th>Kiểu dữ liệu</th><th>Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="pk">REQ_ID</td><td>int</td><td>PK, Identity</td><td>Mã yêu cầu</td></tr>
+<tr><td class="fk">EMP_ID</td><td>int</td><td>FK → EMPLOYEE</td><td>Nhân viên gửi yêu cầu</td></tr>
+<tr><td>REQ_TYPE</td><td>nvarchar</td><td></td><td>Loại yêu cầu (Nghỉ phép/Đổi ca)</td></tr>
+<tr><td>REQ_DATE</td><td>datetime</td><td>NOT NULL</td><td>Ngày yêu cầu</td></tr>
+<tr><td>REQ_STATUS</td><td>nvarchar</td><td></td><td>Trạng thái (Chờ duyệt/Duyệt/Từ chối)</td></tr>
+<tr><td>EMP_COMMENT</td><td>nvarchar</td><td></td><td>Ghi chú của nhân viên</td></tr>
+<tr><td>APPROVER_COMMENT</td><td>nvarchar</td><td></td><td>Ghi chú của Admin</td></tr>
+<tr><td>APPROVED_BY</td><td>int</td><td>Nullable</td><td>Mã Admin duyệt</td></tr>
+<tr><td>APPROVED_DATE</td><td>datetime</td><td>Nullable</td><td>Ngày duyệt</td></tr>
+<tr><td>IS_DELETED</td><td>bit</td><td>Nullable</td><td>Đánh dấu xóa mềm</td></tr>
+</table>
+
+<!-- 20. ERROR -->
+<p class="tbl-title">Bảng 20: ERROR (Báo cáo sự cố)</p>
+<table>
+<tr><th>Tên cột</th><th>Kiểu dữ liệu</th><th>Ràng buộc</th><th>Mô tả</th></tr>
+<tr><td class="pk">ER_ID</td><td>int</td><td>PK, Identity</td><td>Mã sự cố</td></tr>
+<tr><td>ER_NAME</td><td>nvarchar</td><td></td><td>Tên sự cố</td></tr>
+<tr><td>ER_STATUS</td><td>nvarchar</td><td></td><td>Trạng thái (Mới/Đang xử lý/Đã sửa)</td></tr>
+<tr><td>ER_DESCRIPTION</td><td>nvarchar</td><td></td><td>Mô tả chi tiết sự cố</td></tr>
+<tr><td>IS_DELETED</td><td>bit</td><td>Nullable</td><td>Đánh dấu xóa mềm</td></tr>
+</table>
+
+<p class="note">* Tất cả dữ liệu được đọc trực tiếp từ Entity Framework Model của dự án Energy Coffee.</p>
+<p class="note">* PK = Primary Key (Khóa chính), FK = Foreign Key (Khóa ngoại), Identity = Tự tăng.</p>
+
+</body>
+</html>

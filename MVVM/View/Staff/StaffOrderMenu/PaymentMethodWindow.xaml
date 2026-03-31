@@ -1,0 +1,293 @@
+<Window x:Class="QuanLiCoffeeShop.MVVM.View.Staff.StaffOrderMenu.PaymentMethodWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:QuanLiCoffeeShop.MVVM.View.Staff.StaffOrderMenu"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        DataContext="{StaticResource MenuOrderViewModel}"
+        x:Name="PaymentWD"
+        mc:Ignorable="d"
+        WindowStyle="None"
+        Background="Transparent"
+        AllowsTransparency="True"
+        WindowStartupLocation="CenterScreen"
+        Title="PaymentMethodWindow" Height="560" Width="520">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </Window.Resources>
+
+    <Border BorderBrush="#603127" BorderThickness="2" CornerRadius="15"
+            Background="White"
+            MouseDown="Window_MouseDown">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="70"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="70"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Border Grid.Row="0" CornerRadius="13,13,0,0" Background="#ffc3a1">
+                <Grid>
+                    <TextBlock Text="Thanh Toán"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Left"
+                               Margin="20,0,0,0"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="#603127"/>
+                    <Button Content="✕"
+                            Click="CloseButton_Click"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Margin="0,0,15,0"
+                            Width="32" Height="32"
+                            FontSize="14"
+                            FontWeight="Bold"
+                            Foreground="#603127"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Cursor="Hand"/>
+                </Grid>
+            </Border>
+
+            <!-- Body -->
+            <Grid Grid.Row="1" Margin="20,15,20,10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Tổng tiền -->
+                <Border Grid.Row="0" Background="#ffc3a1" CornerRadius="10" Padding="15,12" Margin="0,0,0,15">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Text="Tổng thanh toán: "
+                                   FontSize="20" FontWeight="Bold"
+                                   Foreground="#603127"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding Total_Bill, StringFormat={}{0:C0}}"
+                                   Language="vi-VN"
+                                   FontSize="22" FontWeight="Bold"
+                                   Foreground="#d3756b"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Chọn phương thức -->
+                <StackPanel Grid.Row="1" Margin="0,0,0,10">
+                    <TextBlock Text="Chọn phương thức thanh toán:"
+                               FontSize="16" FontWeight="SemiBold"
+                               Foreground="#603127"
+                               Margin="0,0,0,10"/>
+
+                    <WrapPanel Margin="0,0,0,8">
+                        <RadioButton x:Name="rbCash"
+                                     Content="💵  Tiền mặt"
+                                     GroupName="PaymentGroup"
+                                     IsChecked="{Binding IsCashSelected, Mode=TwoWay}"
+                                     FontSize="16"
+                                     Foreground="#603127"
+                                     Margin="0,0,20,10"
+                                     Cursor="Hand"/>
+                        <RadioButton x:Name="rbQR"
+                                     Content="📱  QR Pay"
+                                     GroupName="PaymentGroup"
+                                     IsChecked="{Binding IsQRSelected, Mode=TwoWay}"
+                                     FontSize="16"
+                                     Foreground="#603127"
+                                     Margin="0,0,20,10"
+                                     Cursor="Hand"/>
+                        <RadioButton x:Name="rbCard"
+                                     Content="💳  Thẻ POS"
+                                     GroupName="PaymentGroup"
+                                     IsChecked="{Binding IsCardSelected, Mode=TwoWay}"
+                                     FontSize="16"
+                                     Foreground="#603127"
+                                     Margin="0,0,20,10"
+                                     Cursor="Hand"/>
+                        <RadioButton x:Name="rbGrab"
+                                     Content="🏍️  Grab"
+                                     GroupName="PaymentGroup"
+                                     IsChecked="{Binding IsGrabSelected, Mode=TwoWay}"
+                                     FontSize="16"
+                                     Foreground="#603127"
+                                     Margin="0,0,20,10"
+                                     Cursor="Hand"/>
+                        <RadioButton x:Name="rbShopeeFood"
+                                     Content="🛵  Shopee Food"
+                                     GroupName="PaymentGroup"
+                                     IsChecked="{Binding IsShopeeFoodSelected, Mode=TwoWay}"
+                                     FontSize="16"
+                                     Foreground="#603127"
+                                     Margin="0,0,0,10"
+                                     Cursor="Hand"/>
+                    </WrapPanel>
+                </StackPanel>
+
+                <!-- Panel nội dung theo phương thức -->
+                <Border Grid.Row="2" Background="#fff5f0" CornerRadius="10" Padding="15">
+                    <Grid>
+                        <!-- Tiền mặt -->
+                        <Grid Visibility="{Binding IsCashSelected, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <StackPanel VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                                    <TextBlock Text="Khách đưa (VNĐ): "
+                                               FontSize="16" Foreground="#603127"
+                                               VerticalAlignment="Center" Width="160"/>
+                                    <TextBox x:Name="tbCash"
+                                             Width="180" Height="40"
+                                             FontSize="16"
+                                             Text="{Binding CustomerCash, UpdateSourceTrigger=PropertyChanged}"
+                                             VerticalContentAlignment="Center"
+                                             Padding="8,0"
+                                             BorderBrush="#603127" BorderThickness="1">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="TextChanged">
+                                                <i:InvokeCommandAction Command="{Binding CaculateChangeCommand}"/>
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                    </TextBox>
+                                </StackPanel>
+                                <Separator Margin="0,0,0,15" BorderBrush="#ffc3a1" BorderThickness="1"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Tiền thối: "
+                                               FontSize="18" FontWeight="Bold"
+                                               Foreground="#603127" Width="160"
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding ChangeAmount, StringFormat={}{0:C0}}"
+                                               Language="vi-VN"
+                                               FontSize="20" FontWeight="Bold"
+                                               Foreground="#d3756b"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- QR Pay -->
+                        <StackPanel Visibility="{Binding IsQRSelected, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                    VerticalAlignment="Center" HorizontalAlignment="Center">
+
+                            <!-- QR Image from VietQR API -->
+                            <Border CornerRadius="12" ClipToBounds="True"
+                                    HorizontalAlignment="Center" Margin="0,0,0,10"
+                                    Width="220" Height="220">
+                                <Image Source="{Binding VietQRUrl}"
+                                       Width="220" Height="220"
+                                       Stretch="Uniform"
+                                       RenderOptions.BitmapScalingMode="HighQuality"/>
+                            </Border>
+
+                            <!-- Bank info -->
+                            <TextBlock Text="Vietinbank – 107880629716"
+                                       FontSize="14" FontWeight="Bold"
+                                       Foreground="#603127"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="NGUYEN HOANG TUNG"
+                                       FontSize="13" Foreground="#d3756b"
+                                       HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                            <TextBlock Text="Quét mã bằng app ngân hàng để thanh toán"
+                                       FontSize="12" Foreground="Gray"
+                                       HorizontalAlignment="Center" Margin="0,6,0,0"
+                                       TextWrapping="Wrap" TextAlignment="Center"/>
+                        </StackPanel>
+
+
+                        <!-- Credit/Debit Card -->
+                        <StackPanel Visibility="{Binding IsCardSelected, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                    VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="💳" FontSize="60" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                            <TextBlock Text="Vui lòng quẹt thẻ tại máy POS"
+                                       FontSize="17" FontWeight="Bold"
+                                       Foreground="#603127"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="Đưa thẻ cho nhân viên để thực hiện giao dịch"
+                                       FontSize="13" Foreground="Gray"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,8,0,0" TextWrapping="Wrap"
+                                       TextAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Grab -->
+                        <StackPanel Visibility="{Binding IsGrabSelected, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                    VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="🏍️" FontSize="60" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                            <TextBlock Text="Đơn hàng từ đối tác GrabFood"
+                                       FontSize="17" FontWeight="Bold"
+                                       Foreground="#00B14F"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="Vui lòng đối chiếu mã đơn trên máy Grab Merchant"
+                                       FontSize="13" Foreground="Gray"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,8,0,0" TextWrapping="Wrap"
+                                       TextAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Shopee Food -->
+                        <StackPanel Visibility="{Binding IsShopeeFoodSelected, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                    VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="🛵" FontSize="60" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                            <TextBlock Text="Đơn hàng từ đối tác ShopeeFood"
+                                       FontSize="17" FontWeight="Bold"
+                                       Foreground="#EE4D2D"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="Vui lòng đối chiếu mã đơn trên ứng dụng Shopee Partner"
+                                       FontSize="13" Foreground="Gray"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,8,0,0" TextWrapping="Wrap"
+                                       TextAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+            </Grid>
+
+            <!-- Footer buttons -->
+            <Grid Grid.Row="2" Margin="20,0,20,15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0"
+                        Content="Hủy"
+                        Click="CancelButton_Click"
+                        Height="44"
+                        Width="218"
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        Foreground="White"
+                        Background="#9e9e9e"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        HorizontalAlignment="Left" Margin="0,6,0,5">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="8"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+                <Button Grid.Column="1"
+                        Content="✔  Xác nhận thanh toán và in hóa đơn"
+                        Command="{Binding ConfirmPaymentCommand}"
+                        CommandParameter="{Binding ElementName=PaymentWD}"
+                        Height="44"
+                        Width="218"
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        Foreground="White"
+                        Background="#d3756b"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        HorizontalAlignment="Left" Margin="20,6,0,5">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="8"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

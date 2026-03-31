@@ -1,0 +1,76 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="State Diagram - Sự cố (ERROR)" id="sd_error">
+    <mxGraphModel dx="1100" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="Biểu đồ trạng thái: Sự cố thiết bị (ERROR)" style="text;html=1;align=center;fontSize=16;fontStyle=1;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="250" y="10" width="400" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Start -->
+        <mxCell id="start" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="60" y="200" width="30" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- S1: Mới báo cáo -->
+        <mxCell id="s1" value="Mới báo cáo&#xa;(Reported)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontStyle=1;arcSize=20;" vertex="1" parent="1">
+          <mxGeometry x="160" y="185" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="f0" value="NV báo sự cố" style="endArrow=block;endFill=1;html=1;fontSize=10;fontStyle=2;" edge="1" parent="1" source="start" target="s1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- S2: Đang xử lý -->
+        <mxCell id="s2" value="Đang xử lý&#xa;(In Progress)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;arcSize=20;" vertex="1" parent="1">
+          <mxGeometry x="400" y="185" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" value="Admin tiếp nhận" style="endArrow=block;endFill=1;html=1;fontSize=10;fontStyle=2;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- S3: Đã khắc phục -->
+        <mxCell id="s3" value="Đã khắc phục&#xa;(Resolved)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;arcSize=20;" vertex="1" parent="1">
+          <mxGeometry x="650" y="185" width="155" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" value="Sửa xong" style="endArrow=block;endFill=1;html=1;fontSize=10;fontStyle=2;fontColor=#82b366;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- End -->
+        <mxCell id="end" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="870" y="195" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="end_inner" value="" style="ellipse;fillColor=#000000;strokeColor=#FFFFFF;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="877" y="202" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" value="Đóng sự cố" style="endArrow=block;endFill=1;html=1;fontSize=10;fontStyle=2;" edge="1" parent="1" source="s3" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Tái phát -->
+        <mxCell id="f4" value="Sự cố tái phát" style="endArrow=block;endFill=1;html=1;fontSize=10;fontStyle=2;curved=1;strokeColor=#b85450;" edge="1" parent="1" source="s3" target="s1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="380" />
+              <mxPoint x="300" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Chuyển chuyên gia -->
+        <mxCell id="s4" value="Chuyển chuyên gia&#xa;bên ngoài" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=0;arcSize=20;" vertex="1" parent="1">
+          <mxGeometry x="400" y="330" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" value="Không tự sửa được" style="endArrow=block;endFill=1;html=1;fontSize=10;fontStyle=2;strokeColor=#9673a6;" edge="1" parent="1" source="s2" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f6" value="Chuyên gia sửa xong" style="endArrow=block;endFill=1;html=1;fontSize=10;fontStyle=2;strokeColor=#82b366;" edge="1" parent="1" source="s4" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

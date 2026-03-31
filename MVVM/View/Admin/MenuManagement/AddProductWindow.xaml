@@ -1,0 +1,146 @@
+﻿<Window x:Class="QuanLiCoffeeShop.MVVM.View.Admin.MenuManagement.AddProductWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:QuanLiCoffeeShop.MVVM.View.Admin.MenuManagement"
+        xmlns:uc="clr-namespace:QuanLiCoffeeShop.MVVM.View.ControlBarX"
+        xmlns:admin="clr-namespace:QuanLiCoffeeShop.MVVM.ViewModel.Admin" 
+        mc:Ignorable="d"
+        x:Name="AddPrdWD"
+        d:DataContext="{d:DesignInstance Type=admin:MenuViewModel}"
+        DataContext="{StaticResource MenuViewModel}"
+        WindowStyle="None" AllowsTransparency="True"
+        WindowStartupLocation="CenterScreen"
+        Title="AddProductWindow" Height="703" Width="668"
+        Background="Transparent">
+    <Border BorderBrush="#603127" BorderThickness="2" CornerRadius="15" Background="White"
+            MouseDown="moveAddCusWin_MouseDown">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="80"/>
+                <RowDefinition Height="33.333"/>
+                <RowDefinition Height="266.667"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="102.72"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" 
+                        Height="80"
+                        Width="auto">
+                <TextBlock Text="Thêm sản phẩm" HorizontalAlignment="Left"
+                           Style="{DynamicResource Header1Style}"></TextBlock>
+
+                <Grid HorizontalAlignment="Right" Margin="0,0,30,0" Width="auto">
+                    <uc:ControlBarUserControl></uc:ControlBarUserControl>
+                </Grid>
+            </Grid>
+
+            <Grid Grid.Row="1" Grid.RowSpan="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition></ColumnDefinition>
+                    <ColumnDefinition Width="300"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="0">
+                    <StackPanel Margin="5,0,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Mã sản phẩm: " Margin="15,0,0,17" Style="{StaticResource Header3Style}"></TextBlock>
+                            <TextBlock Text="{Binding SelectedItem.PRO_ID, StringFormat='000'}" Margin="0,0,0,17" Style="{StaticResource Header3Style}"></TextBlock>
+                        </StackPanel>
+
+                        <TextBlock Text="Tên sản phẩm"
+                                   Margin="15,0,0,0"
+                       Style="{DynamicResource Header3Style}"/>
+
+                        <TextBox 
+                            x:Name="Prd_Name_tb"
+                            Text="{Binding SelectedItem.PRO_NAME}"
+                            Margin="15,0,30,15" 
+                            Width="auto" 
+                            Style="{DynamicResource TextBoxStyle1}" 
+                            IsEnabled="True"></TextBox>
+
+                        <TextBlock Text="Loại sản phẩm"
+                             Style="{DynamicResource Header3Style}"/>
+                        <ComboBox 
+                            x:Name="Genre_Product_cbb"
+                            SelectedItem="{Binding SelectedItemGenreName, Mode=TwoWay}"
+                            ItemsSource="{Binding GenPrdNameList}"
+                            Style="{DynamicResource ComboBoxStyleMenu}"
+                            Margin="15,0,30,15"
+                            Width="auto">
+                        </ComboBox>
+
+                        <TextBlock Text="Giá bán" Style="{DynamicResource Header3Style}"/>
+                        <Grid>
+                            <TextBox 
+                                x:Name="Prd_Price_tb"
+                                Text="{Binding SelectedItem.PRO_PRICE, Mode=TwoWay, StringFormat={}{0:C0}}" Language="vi-VN"
+                                Margin="15,0,30,15" 
+                                Width="auto" 
+                                Style="{DynamicResource TextBoxStyle1}" 
+                                IsEnabled="True"/>
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+                <Grid Grid.Column="1">
+                    <StackPanel>
+                        <StackPanel 
+                            Orientation="Horizontal" 
+                            Margin="15,0,0,0"
+                            Height="30">
+
+                            <TextBlock Text="Hình ảnh" 
+                               Style="{DynamicResource Header3Style}"
+                               Margin="15,0,0,0"/>
+                            <Button 
+                                Command="{Binding BtnImageCommand}"
+                                CommandParameter="{Binding ElementName=ProductImg}"
+                                Width="60" 
+                                Height="25" 
+                                Style="{DynamicResource ButtonUploadStyle}">
+                            </Button>
+                        </StackPanel>
+                        <Border
+                            Height="250" Width="250"
+                            Background="#ffc3a1" CornerRadius="20" Margin="10">
+
+                            <Image
+                                x:Name="ProductImg"
+                                Margin="0"
+                                Source="{Binding SelectedItem.PRO_IMG, Mode=TwoWay}"
+                                Stretch="Fill" Grid.ColumnSpan="2"></Image>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+
+            <StackPanel Grid.Row="3" Margin="5,5,0,0">
+                <TextBlock Text="Mô tả" Style="{DynamicResource Header3Style}"/>
+                <TextBox
+                    Text="{Binding SelectedItem.PRO_DESCRIPTION}"
+                    Margin="15,0,20,0"
+                    Style="{DynamicResource TextBoxDescribeStyle}"></TextBox>
+            </StackPanel>
+
+            <Grid Grid.Row="3" Margin="0,216,0,0" Grid.RowSpan="2">
+                <Button
+                    Click="Button_Click"
+                    HorizontalAlignment="Left"
+                    Margin="20,0,0,0"
+                    Content="Bỏ qua"
+                    Style="{DynamicResource ButtonCancel_WD}">
+                </Button>
+                <Button 
+                    Command="{Binding BtnAddProductDataComand}"
+                    CommandParameter="{Binding ElementName=AddPrdWD}"
+                    HorizontalAlignment="Right"
+                    Margin="0,0,20,0"
+                    Content="Thêm"
+                    Style="{DynamicResource ButtonAdd_WD}">
+                </Button>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

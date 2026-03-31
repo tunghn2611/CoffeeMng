@@ -1,0 +1,281 @@
+﻿<UserControl x:Class="QuanLiCoffeeShop.MVVM.View.Admin.ThongKeManagement.ThongKeTable"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:QuanLiCoffeeShop.MVVM.View.Admin.ThongKeManagement"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             FontFamily="Fonts/Roboto-Light.ttf #Roboto"
+             DataContext="{StaticResource ThongKeAdminVM}"
+             mc:Ignorable="d" 
+             d:DesignHeight="740" d:DesignWidth="930">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <i:InvokeCommandAction Command="{Binding FirstLoadCM}" CommandParameter="{Binding ElementName=TableFrame}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" Background="Transparent">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0"
+            Margin="10,10,10,10">
+                <StackPanel Orientation="Horizontal">
+                    <Border
+                    x:Name="HistoryBd" 
+                    Width="180"
+                    Height="46"
+                    Background="#FFF4F4"
+                    CornerRadius="16">
+                        <Button   Command="{Binding HistoryCM}"
+                            CommandParameter="{Binding ElementName=TableFrame}"
+                            Background="{x:Null}" 
+                            BorderBrush="{x:Null}" 
+                            Foreground="{x:Null}"
+                            Width="180"
+                            Height="46"
+                            Padding="0"  
+                            HorizontalContentAlignment="Left" 
+                            Click="Button_Click" Tag="HistoryBd">
+                            <TextBlock
+                             Text="Lịch sử bán"
+                             FontFamily="Roboto Condensed"
+                             FontSize="17"
+                             Foreground="#603127"
+                             FontWeight="DemiBold"
+                             VerticalAlignment="Center"
+                             HorizontalAlignment="Left"
+                             Margin="40 0 0 0" />
+                        </Button>
+                    </Border>
+                    <Border x:Name="RevenueBd"
+                          Width="180"
+                          Height="46"
+                          Background="#FFFFFF"
+                          CornerRadius="16">
+                        <Button
+                            Command="{Binding RevenueCM}"
+                            CommandParameter="{Binding ElementName=TableFrame}"
+                            Click="Button_Click" Tag="RevenueBd"
+                            Background="{x:Null}" 
+                            BorderBrush="{x:Null}" 
+                            Foreground="{x:Null}"
+                            Width="180"
+                            Height="46"
+                            Padding="0"
+                            VerticalAlignment="Center"
+                            HorizontalContentAlignment="Left">
+                            <TextBlock
+                           Text="Doanh thu"
+                            FontFamily="Roboto Condensed"
+                            FontSize="17"
+                            Foreground="#603127"
+                            FontWeight="DemiBold"
+                            VerticalAlignment="Center"
+                            Margin="40 0 0 0"/>
+                        </Button>
+                    </Border>
+                    <Border x:Name="FavorBd"
+                          Width="180"
+                          Height="46"
+                          Background="#FFFFFF"
+                          CornerRadius="16">
+                        <Button Command="{Binding FavorCM}"
+                           CommandParameter="{Binding ElementName=TableFrame}"
+                           Click="Button_Click" Tag="FavorBd"
+                           Background="{x:Null}" 
+                           BorderBrush="{x:Null}" 
+                           Foreground="{x:Null}"
+                           Width="180"
+                           Height="46"
+                           Padding="0"
+                           VerticalAlignment="Center"
+                           HorizontalContentAlignment="Left">
+                            <TextBlock Text="Món ưa thích"
+                                   FontFamily="Roboto Condensed"
+                                   FontSize="17"
+                                   Foreground="#603127"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"
+                                   Margin="40 0 0 0"></TextBlock>
+
+                        </Button>
+                    </Border>
+                    <Border x:Name="IngredientBd"
+                          Width="180"
+                          Height="46"
+                          Background="#FFFFFF"
+                          CornerRadius="16">
+                        <Button Command="{Binding IngredientCM}"
+                           CommandParameter="{Binding ElementName=TableFrame}"
+                           Click="Button_Click" Tag="IngredientBd"
+                           Background="{x:Null}" 
+                           BorderBrush="{x:Null}" 
+                           Foreground="{x:Null}"
+                           Width="180"
+                           Height="46"
+                           Padding="0"
+                           VerticalAlignment="Center"
+                           HorizontalContentAlignment="Left">
+                            <TextBlock Text="Nguyên liệu"
+                                   FontFamily="Roboto Condensed"
+                                   FontSize="17"
+                                   Foreground="#603127"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"
+                                   Margin="40 0 0 0"/>
+                        </Button>
+                    </Border>
+                </StackPanel>
+            </Grid>
+            <Grid Grid.Column="1">
+                <StackPanel Orientation="Vertical" Margin="0,10,0,0">
+                    <Border Background="#FFC3A1"
+                       Width="348"
+                       CornerRadius="16">
+                        <StackPanel HorizontalAlignment="Left" Width="348">
+                            <TextBlock
+                          Text="Thời gian"
+                          FontSize="18"
+                          FontWeight="Bold"
+                          Foreground="#603127"
+                          FontFamily="Roboto Condensed"
+                          Margin="20 10 0 10"/>
+                            <StackPanel Orientation="Horizontal">
+
+                                <Border  Background="White"
+                               Margin="5 0 0 8"
+                               Height="46.4"
+                               Width="168.5"
+                               CornerRadius="16">
+                                    <StackPanel 
+                                   Orientation="Horizontal"
+                                   VerticalAlignment="Center">
+                                        <TextBlock
+                                   FontFamily="Roboto"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Foreground="#603127"
+                                   Margin="10 0 20 0"
+                                   Text="Từ" Height="17"/>
+                                        <DatePicker Language="vi-VN" 
+                                                    Text="{Binding SelectedDateFrom, StringFormat=dd/MM/yyyy, Mode=TwoWay}"
+                                                     SelectedDate="{Binding SelectedDateFrom, Mode=TwoWay}"
+                                                     x:Name="DatePicker1"
+                                                     Width="106" FontSize="17"
+                                                     materialDesign:CalendarAssist.IsHeaderVisible="False"
+                                                     materialDesign:HintAssist.Hint="Ngày">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="SelectedDateChanged">
+                                                    <i:InvokeCommandAction Command="{Binding DateChange}"
+                                                                 CommandParameter="{Binding ElementName=DatePicker1}" />
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                            <!-- SelectedDateChanged="{Binding DateChange}" dd -->
+                                        </DatePicker>
+                                    </StackPanel>
+                                </Border>
+                                <Border
+                              Background="White"
+                              Height="46"
+                              Width="168"
+                              CornerRadius="16"
+                              Margin="5,0,0,8">
+                                    <StackPanel
+                               Orientation="Horizontal"
+                               VerticalAlignment="Center">
+                                        <TextBlock
+                                       FontFamily="Roboto"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"
+                                       Foreground="#603127"
+                                       Margin="10 0 10 0"
+                                       Text="Đến" Height="17"/>
+                                        <DatePicker Language="vi-VN" 
+                                                    Text="{Binding SelectedDateTo, StringFormat=dd/MM/yyyy, Mode=TwoWay}"
+                                           SelectedDate="{Binding SelectedDateTo, Mode=TwoWay}"
+                                           x:Name="DatePicker2"                                    
+                                           Width="106" FontSize="17"
+                                           materialDesign:CalendarAssist.IsHeaderVisible="False"
+                                           materialDesign:HintAssist.Hint="Ngày">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="SelectedDateChanged">
+                                                    <i:InvokeCommandAction Command="{Binding DateChange}"
+                                                                     CommandParameter="{Binding ElementName=DatePicker1}" />
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </DatePicker>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                            <!-- End DatePickers StackPanel -->
+
+                            <!-- Quick Filters -->
+                            <StackPanel Margin="10,0,10,10" Orientation="Vertical">
+                                <!-- Chon Nam -->
+                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="Năm:" FontFamily="Roboto" FontWeight="SemiBold" FontSize="15" Foreground="#603127" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                    <ComboBox ItemsSource="{Binding YearList}" SelectedItem="{Binding SelectedYear}" Width="80" Background="White" BorderBrush="Transparent"/>
+                                </StackPanel>
+                                
+                                <Separator Margin="0,5,0,5" Background="#E0A98F"/>
+                                
+                                <!-- Chon Thang -->
+                                <TextBlock Text="Tháng:" FontFamily="Roboto" FontWeight="SemiBold" FontSize="15" Foreground="#603127" Margin="0,0,0,5"/>
+                                <WrapPanel ItemWidth="40" ItemHeight="30" Margin="0,0,0,5">
+                                    <Button Command="{Binding SelectMonthCM}" CommandParameter="1" Content="1" Margin="2" Padding="0" Background="White" Foreground="#603127" BorderThickness="0" Cursor="Hand"/>
+                                    <Button Command="{Binding SelectMonthCM}" CommandParameter="2" Content="2" Margin="2" Padding="0" Background="White" Foreground="#603127" BorderThickness="0" Cursor="Hand"/>
+                                    <Button Command="{Binding SelectMonthCM}" CommandParameter="3" Content="3" Margin="2" Padding="0" Background="White" Foreground="#603127" BorderThickness="0" Cursor="Hand"/>
+                                    <Button Command="{Binding SelectMonthCM}" CommandParameter="4" Content="4" Margin="2" Padding="0" Background="White" Foreground="#603127" BorderThickness="0" Cursor="Hand"/>
+                                    <Button Command="{Binding SelectMonthCM}" CommandParameter="5" Content="5" Margin="2" Padding="0" Background="White" Foreground="#603127" BorderThickness="0" Cursor="Hand"/>
+                                    <Button Command="{Binding SelectMonthCM}" CommandParameter="6" Content="6" Margin="2" Padding="0" Background="White" Foreground="#603127" BorderThickness="0" Cursor="Hand"/>
+                                    <Button Command="{Binding SelectMonthCM}" CommandParameter="7" Content="7" Margin="2" Padding="0" Background="White" Foreground="#603127" BorderThickness="0" Cursor="Hand"/>
+                                    <Button Command="{Binding SelectMonthCM}" CommandParameter="8" Content="8" Margin="2" Padding="0" Background="White" Foreground="#603127" BorderThickness="0" Cursor="Hand"/>
+                                    <Button Command="{Binding SelectMonthCM}" CommandParameter="9" Content="9" Margin="2" Padding="0" Background="White" Foreground="#603127" BorderThickness="0" Cursor="Hand"/>
+                                    <Button Command="{Binding SelectMonthCM}" CommandParameter="10" Content="10" Margin="2" Padding="0" Background="White" Foreground="#603127" BorderThickness="0" Cursor="Hand"/>
+                                    <Button Command="{Binding SelectMonthCM}" CommandParameter="11" Content="11" Margin="2" Padding="0" Background="White" Foreground="#603127" BorderThickness="0" Cursor="Hand"/>
+                                    <Button Command="{Binding SelectMonthCM}" CommandParameter="12" Content="12" Margin="2" Padding="0" Background="White" Foreground="#603127" BorderThickness="0" Cursor="Hand"/>
+                                </WrapPanel>
+                                
+                                <Separator Margin="0,0,0,5" Background="#E0A98F"/>
+                                
+                                <!-- Chon Quy -->
+                                 <TextBlock Text="Quý:" FontFamily="Roboto" FontWeight="SemiBold" FontSize="15" Foreground="#603127" Margin="0,0,0,5"/>
+                                <WrapPanel ItemWidth="60" ItemHeight="30" Margin="0,0,0,5">
+                                    <Button Command="{Binding SelectQuarterCM}" CommandParameter="1" Content="Quý 1" Margin="2" Padding="0" Background="White" Foreground="#603127" BorderThickness="0" Cursor="Hand"/>
+                                    <Button Command="{Binding SelectQuarterCM}" CommandParameter="2" Content="Quý 2" Margin="2" Padding="0" Background="White" Foreground="#603127" BorderThickness="0" Cursor="Hand"/>
+                                    <Button Command="{Binding SelectQuarterCM}" CommandParameter="3" Content="Quý 3" Margin="2" Padding="0" Background="White" Foreground="#603127" BorderThickness="0" Cursor="Hand"/>
+                                    <Button Command="{Binding SelectQuarterCM}" CommandParameter="4" Content="Quý 4" Margin="2" Padding="0" Background="White" Foreground="#603127" BorderThickness="0" Cursor="Hand"/>
+                                </WrapPanel>
+                            </StackPanel>
+                            <!-- End Quick Filters -->
+
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Grid>
+        <Grid Grid.Row="1">
+            <Border
+              Margin="10,10,10,10"
+              Background="#FFC3A1"
+              Opacity="0.58"
+              CornerRadius="55.29">
+                <Border           
+               Background="White" 
+               Margin="24" 
+               CornerRadius="32">
+                    <Frame x:Name="TableFrame" NavigationUIVisibility="Hidden"></Frame>
+                </Border>
+
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

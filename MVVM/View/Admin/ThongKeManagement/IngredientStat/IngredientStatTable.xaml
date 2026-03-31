@@ -1,0 +1,275 @@
+<Page x:Class="QuanLiCoffeeShop.MVVM.View.Admin.ThongKeManagement.IngredientStat.IngredientStatTable"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:converters="clr-namespace:QuanLiCoffeeShop.Converters"
+      xmlns:local="clr-namespace:QuanLiCoffeeShop.MVVM.View.Admin.ThongKeManagement.IngredientStat"
+      xmlns:admin="clr-namespace:QuanLiCoffeeShop.MVVM.ViewModel.Admin"
+      d:DataContext="{d:DesignInstance Type=admin:ThongKeViewModel}"
+      mc:Ignorable="d"
+      d:DesignHeight="500" d:DesignWidth="880"
+      ShowsNavigationUI="False"
+      Title="IngredientStatTable">
+
+    <Page.Resources>
+        <converters:IndexConverter x:Key="IndexConverter"/>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+
+        <Style x:Key="HeaderTxt" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#603127"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+
+        <!-- Sub-tab button style -->
+        <Style x:Key="SubTabBtn" TargetType="RadioButton">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="18,6"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#603127"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Bd" Background="Transparent" CornerRadius="20" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#FFC3A1"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#FFE0C8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ColHdr" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#FFC3A1"/>
+            <Setter Property="Foreground" Value="#603127"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <Style x:Key="UsageRow" TargetType="DataGridRow">
+            <Setter Property="Background" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#FFF4F4"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="TonKhoRow" TargetType="DataGridRow">
+            <Setter Property="Background" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#FFF4F4"/>
+                </Trigger>
+                <DataTrigger Binding="{Binding Quantity}" Value="0">
+                    <Setter Property="Background" Value="#FEE2E2"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Tiêu đề -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="5,0,0,8">
+            <TextBlock Text="📦" FontSize="22" Margin="0,0,8,0" VerticalAlignment="Center"/>
+            <TextBlock Text="Nguyên liệu" Style="{StaticResource HeaderTxt}"
+                       FontSize="20" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Sub-tab toggle: Tiêu thụ | Tồn kho -->
+        <Border Grid.Row="1" Background="#FFF4F4" CornerRadius="25"
+                HorizontalAlignment="Left" Padding="4" Margin="5,0,0,10">
+            <StackPanel Orientation="Horizontal">
+                <RadioButton Style="{StaticResource SubTabBtn}"
+                             Content="📊 Tiêu thụ theo kỳ"
+                             IsChecked="{Binding IsUsageView}"
+                             Command="{Binding SwitchToUsageCM}"
+                             GroupName="IngSubTab"/>
+                <RadioButton Style="{StaticResource SubTabBtn}"
+                             Content="🏪 Tồn kho"
+                             IsChecked="{Binding IsTonKhoView}"
+                             Command="{Binding SwitchToTonKhoCM}"
+                             GroupName="IngSubTab"/>
+            </StackPanel>
+        </Border>
+
+        <!-- ===== VIEW 1: TIÊU THỤ ===== -->
+        <DataGrid Grid.Row="2"
+                  Visibility="{Binding IsUsageView, Converter={StaticResource BoolToVis}}"
+                  ItemsSource="{Binding IngredientStatList}"
+                  AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                  GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#F0E0D0"
+                  BorderThickness="0" Background="White"
+                  RowStyle="{StaticResource UsageRow}"
+                  ColumnHeaderStyle="{StaticResource ColHdr}"
+                  FontSize="15" RowHeight="42">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="STT" Width="60"
+                    Binding="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, Converter={StaticResource IndexConverter}}">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Nguyên liệu" Width="*" Binding="{Binding IngName}">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="Padding" Value="5,0"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Đã dùng" Width="200"
+                                    Binding="{Binding TotalUsed, StringFormat={}{0:N3}}">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="Foreground" Value="#F0997D"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Đơn vị" Width="120" Binding="{Binding Unit}">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- ===== VIEW 2: TỒN KHO ===== -->
+        <DataGrid Grid.Row="2"
+                  Visibility="{Binding IsTonKhoView, Converter={StaticResource BoolToVis}}"
+                  ItemsSource="{Binding TonKhoList}"
+                  AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                  GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#F0E0D0"
+                  BorderThickness="0" Background="White"
+                  RowStyle="{StaticResource TonKhoRow}"
+                  ColumnHeaderStyle="{StaticResource ColHdr}"
+                  FontSize="15" RowHeight="42">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="STT" Width="60"
+                    Binding="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, Converter={StaticResource IndexConverter}}">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Nguyên liệu" Width="*" Binding="{Binding Name}">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="Padding" Value="5,0"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Tồn kho" Width="180" Binding="{Binding Quantity}">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="Foreground" Value="#F0997D"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Đơn vị" Width="120" Binding="{Binding Unit}">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTemplateColumn Header="Trạng thái" Width="140">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Border CornerRadius="8" Padding="8,3" Margin="4">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Background" Value="#D1FAE5"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Quantity}" Value="0">
+                                                <Setter Property="Background" Value="#FEE2E2"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <TextBlock HorizontalAlignment="Center" FontSize="13" FontWeight="SemiBold">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Text" Value="✅ Còn hàng"/>
+                                            <Setter Property="Foreground" Value="#065F46"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Quantity}" Value="0">
+                                                    <Setter Property="Text" Value="❌ Hết hàng"/>
+                                                    <Setter Property="Foreground" Value="#991B1B"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Border>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Summary bar -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,8,0,0">
+            <!-- Tiêu thụ summary -->
+            <Border Background="#FFF4F4" CornerRadius="10" Padding="15,8"
+                    Visibility="{Binding IsUsageView, Converter={StaticResource BoolToVis}}">
+                <TextBlock Style="{StaticResource HeaderTxt}" FontSize="14">
+                    <Run Text="Tổng loại nguyên liệu tiêu thụ: "/>
+                    <Run Text="{Binding IngredientStatCount}" Foreground="#F0997D"/>
+                </TextBlock>
+            </Border>
+            <!-- Tồn kho summary -->
+            <StackPanel Orientation="Horizontal"
+                        Visibility="{Binding IsTonKhoView, Converter={StaticResource BoolToVis}}">
+                <Border Background="#FFF4F4" CornerRadius="10" Padding="15,8" Margin="0,0,10,0">
+                    <TextBlock Style="{StaticResource HeaderTxt}" FontSize="14">
+                        <Run Text="Tổng loại: "/>
+                        <Run Text="{Binding TonKhoCount}" Foreground="#F0997D"/>
+                    </TextBlock>
+                </Border>
+                <Border Background="#FEE2E2" CornerRadius="10" Padding="15,8">
+                    <TextBlock Style="{StaticResource HeaderTxt}" FontSize="14" Foreground="#991B1B">
+                        <Run Text="Hết hàng: "/>
+                        <Run Text="{Binding TonKhoHetHang}" Foreground="#991B1B"/>
+                    </TextBlock>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Page>
