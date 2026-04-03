@@ -3,6 +3,29 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/main/VisualStudio.gitignore
 
+# ==============================
+# Project-specific ignores
+# ==============================
+
+# Compiled executables (test/debug tools)
+CheckData.exe
+TestClaude.exe
+
+# Build logs
+build_log.txt
+build.log
+
+# Test/debug scripts (not part of main source)
+testdb*.ps1
+fetch_*.ps1
+
+# Gemini AI agent data
+.gemini/
+
+# ==============================
+# Visual Studio defaults
+# ==============================
+
 bin/
 obj/
 .vs/
